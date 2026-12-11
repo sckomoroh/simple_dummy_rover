@@ -2,7 +2,7 @@ from setuptools import find_packages, setup
 import os
 from glob import glob
 
-package_name = "robot_description"
+package_name = "rover_description"
 
 setup(
     name=package_name,
