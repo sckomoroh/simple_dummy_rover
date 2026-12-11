@@ -3,3 +3,5 @@ rviz2
 zacro
 ros-jazzy-joint-state-publisher
 ros-jazzy-joint-state-publisher-gui
+ros-jazzy-ros-gz
+ros-jazzy-rqt-robot-steering/noble
