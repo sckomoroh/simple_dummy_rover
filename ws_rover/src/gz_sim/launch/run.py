@@ -61,11 +61,19 @@ def generate_launch_description():
             parameters=[{'default_topic': '/cmd_vel'}],
             output='screen'
         )
+    
+    localization = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(get_package_share_directory('rover_localization'), 'launch', 'run.py')
+        ),
+        launch_arguments={'use_sim_time': 'true'}.items()
+    )
 
     return LaunchDescription([
         robot_state_publisher,
         gazebo,
         spawn_entity,
         bridge,
-        rqt_steering
+        rqt_steering,
+        localization
     ])

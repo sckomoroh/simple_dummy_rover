@@ -2,7 +2,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="simple_robot">
 
   <!-- 1. Автоматически подтягиваем базовую модель из robot_description -->
-  <xacro:include filename="$(find robot_description)/urdf/robot.urdf.xacro"/>
+  <xacro:include filename="$(find rover_description)/urdf/robot.urdf.xacro"/>
 
   <!-- 2. Обнуляем трение на опорном ролике (укажите точное имя вашего link) -->
   <gazebo reference="front_caster">
