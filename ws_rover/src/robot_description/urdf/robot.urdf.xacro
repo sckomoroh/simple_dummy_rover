@@ -35,6 +35,10 @@
     <color rgba="0.8 0.2 0.0 1.0"/>
   </material>
 
+  <material name="color1">
+    <color rgba="0.4 0.2 0.8 1.0"/>
+  </material>
+
   <material name="blue">
     <color rgba="0.0 0.2 0.8 1.0"/>
   </material>
@@ -116,6 +120,47 @@
     <xacro:sphere_inertia m="0.05" r="${wheel_radius}"/>
   </link>
 
+<!-- Sensors -->
+<!-- IMU -->
+<!-- DepthCamera -->
+  <link name="imu_sensor">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.005"/>
+      </geometry>
+      <material name="color1"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.005"/>
+      </geometry>
+    </collision>
+
+    <xacro:box_inertia m="0.01" w="0.05" d="0.005" h="0.005"/>
+  </link>
+
+  <link name="depth_camera_sensor">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.1 0.02"/>
+      </geometry>
+      <material name="color1"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.1 0.02"/>
+      </geometry>
+    </collision>
+
+    <xacro:box_inertia m="0.01" w="0.01" d="0.1" h="0.02"/>
+  </link>
+
   <joint name="base_joint" type="fixed">
     <parent link="base_footprint"/>
     <child link="base_link"/>
@@ -140,5 +185,20 @@
     <child link="front_caster"/>
     <origin xyz="${wheel_center_offset} 0 0" rpy="0 0 0"/>
   </joint>
+
+  <joint name="imu_sensor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_sensor"/>
+    <origin xyz="0 0 ${base_height / 2 + 0.005}" rpy="0 0 0"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
+  <joint name="depth_camera_sensor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="depth_camera_sensor"/>
+    <origin xyz="${base_length / 2 - 0.005} 0 ${base_height / 2 + 0.011}" rpy="0 0 0"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
 
 </robot>
